@@ -1,0 +1,24 @@
+name: Test
+on: workflow_call
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    name: Verify installer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          disable-sudo: true
+          egress-policy: audit
+
+      - name: Check out the action
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Test installation, caching and authorization
+        run: python3 -B -m unittest -bv

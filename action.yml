@@ -1,0 +1,22 @@
+name: Set up Komodo
+description: Install a licensed Komodo release using GitHub workload identity
+inputs:
+  version:
+    description: Exact Komodo release version (without the v prefix)
+    required: true
+  channel:
+    description: Reserved release channel
+    default: dev
+  variant:
+    description: Select default or substrate
+    default: default
+runs:
+  using: composite
+  steps:
+    - name: Install Komodo
+      shell: bash
+      env:
+        SETUP_KOMODO_VERSION: ${{ inputs.version }}
+        SETUP_KOMODO_CHANNEL: ${{ inputs.channel }}
+        SETUP_KOMODO_VARIANT: ${{ inputs.variant }}
+      run: python3 -I "$GITHUB_ACTION_PATH/setup_komodo.py"
